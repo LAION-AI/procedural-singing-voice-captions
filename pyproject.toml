@@ -1,0 +1,58 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "procedural-singing-voice-captions"
+version = "0.1.0"
+description = "Zero-hallucination procedural singing voice captioning from MIDI/ROSVOT notes, LAION Humaneness EARS Medium, CLAP2-M Music Emotion-40 + Arousal/Valence, and 497-subgenre aesthetics."
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.9"
+authors = [
+    {name = "LAION-AI"},
+]
+keywords = [
+    "singing-voice",
+    "audio-captioning",
+    "midi",
+    "stimmfach",
+    "music-emotion",
+    "clap",
+    "humaneness-ears",
+    "laion",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Multimedia :: Sound/Audio :: Analysis",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    "numpy>=1.23",
+]
+
+[project.optional-dependencies]
+inference = [
+    "torch>=2.1",
+    "soundfile>=0.12",
+    "scipy>=1.10",
+    "transformers>=4.40",
+    "safetensors>=0.4",
+    "huggingface-hub>=0.23",
+    "open-clip-torch>=2.26",
+]
+dev = [
+    "pytest>=7.4",
+]
+
+[project.scripts]
+procedural-singing-captions = "procedural_singing_captions.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["procedural_singing_captions*"]
+
+[tool.setuptools.package-data]
+procedural_singing_captions = ["data/*.json"]
